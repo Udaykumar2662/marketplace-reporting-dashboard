@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "marketplace-reporting-dashboard"
+version = "0.2.0"
+description = "Turns daily marketplace sales feeds into a self-contained HTML reporting pack that proves its own totals agree."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Uday Kumar Vadicharla", email = "udaykumarvadicharla@gmail.com" }]
+keywords = ["reporting", "mis", "dashboard", "ecommerce", "kpi", "data-quality"]
+dependencies = ["pandas>=2.0"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.4"]
+
+[project.urls]
+Homepage = "https://github.com/Udaykumar2662/marketplace-reporting-dashboard"
+
+[project.scripts]
+mrd = "mrd.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
